@@ -1,6 +1,7 @@
 <p align="center"><img src="logo.png" width="74" alt=""></p>
 <h1 align="center">AD Unified Console</h1>
 <p align="center">Portable Edition · Windows x64 · v0.9.0-beta.2</p>
+<p align="center"><strong>C# · .NET 10 · WPF</strong> &nbsp;|&nbsp; Python build and test tooling</p>
 <p align="center">
 <a href="https://github.com/JP-Repository/AD-Unified-Console/releases/download/v0.9.0-beta.2/AD-Unified-Console-v0.9.0-beta.2-win-x64.zip"><img alt="Download Portable Application" height="34" src="https://img.shields.io/badge/Download_Portable_Application-61.4_MiB-08795B?style=for-the-badge&amp;labelColor=09654F"></a>
 <a href="https://jp-repository.github.io/AD-Unified-Console/"><img alt="Launch Interactive Demo" height="34" src="https://img.shields.io/badge/Launch_Interactive_Demo-155AB6?style=for-the-badge"></a>
@@ -8,9 +9,11 @@
 
 Investigate a user, follow nested group memberships and review the policies linked to an OU in one read-only Windows console. Microsoft Entra ID access is optional.
 
+The Windows desktop application is built in C# using .NET 10 and WPF. Python supports the build, packaging and demo testing workflow. This public repository distributes the compiled application and hosts a separate HTML/JavaScript demonstration with synthetic data; the desktop application source remains private.
+
 **[Download the Windows ZIP](https://github.com/JP-Repository/AD-Unified-Console/releases/download/v0.9.0-beta.2/AD-Unified-Console-v0.9.0-beta.2-win-x64.zip)** · [SHA-256](https://github.com/JP-Repository/AD-Unified-Console/releases/download/v0.9.0-beta.2/AD-Unified-Console-v0.9.0-beta.2-win-x64.zip.sha256) · [Release notes](https://github.com/JP-Repository/AD-Unified-Console/releases/tag/v0.9.0-beta.2) · [Watch the 54-second tour](https://jp-repository.github.io/AD-Unified-Console/AD-Unified-Console-Walkthrough.mp4) · [Try the browser lab](https://jp-repository.github.io/AD-Unified-Console/)
 
-> Use the Windows ZIP above. GitHub’s **Code → Download ZIP** and **Source code** archives contain the the browser demo, documentation and verification workflow.
+> Use the Windows ZIP above. GitHub’s **Code → Download ZIP** and **Source code** archives contain the browser demo, documentation and verification workflow.
 
 ![Directory search and object inspector in the synthetic browser demo](screenshots/directory.png)
 
