@@ -25,3 +25,9 @@ jobs:
           unzip -Z1 "$file" > listing
           grep -Fx 'Console/ADUnifiedReadOnly.exe' listing
           if grep -Ei '(\.msi$|setup.*\.exe$|\.cs$|\.pdb$)' listing; then exit 1; fi
+          curl -q -fsSL --retry 3 'https://jp-repository.github.io/AD-Unified-Console/' -o lab.html
+          grep -q 'Verify 66 checks' lab.html
+          curl -q -fsSL --retry 3 'https://jp-repository.github.io/AD-Unified-Console/console.html' -o console.html
+          grep -q 'auditChecksH' console.html
+          curl -q -fsSL --retry 10 --retry-delay 10 --retry-all-errors 'https://jp-repository.github.io/AD-Unified-Console/AD-Unified-Console-Walkthrough.mp4' -o tour.mp4
+          echo "a12b897fa8b8c3f0648e84ecea5ecf64db969d075a2f4b8fe3aebb32912a398e  tour.mp4" | sha256sum --check

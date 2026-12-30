@@ -8,7 +8,7 @@
 
 Investigate a user, follow nested group memberships and review the policies linked to an OU in one read-only Windows console. Microsoft Entra ID access is optional.
 
-**[Download the Windows ZIP](https://github.com/JP-Repository/AD-Unified-Console/releases/download/v0.9.0-beta.2/AD-Unified-Console-v0.9.0-beta.2-win-x64.zip)** · [SHA-256](https://github.com/JP-Repository/AD-Unified-Console/releases/download/v0.9.0-beta.2/AD-Unified-Console-v0.9.0-beta.2-win-x64.zip.sha256) · [Release notes](https://github.com/JP-Repository/AD-Unified-Console/releases/tag/v0.9.0-beta.2) · [Try the browser lab](https://jp-repository.github.io/AD-Unified-Console/)
+**[Download the Windows ZIP](https://github.com/JP-Repository/AD-Unified-Console/releases/download/v0.9.0-beta.2/AD-Unified-Console-v0.9.0-beta.2-win-x64.zip)** · [SHA-256](https://github.com/JP-Repository/AD-Unified-Console/releases/download/v0.9.0-beta.2/AD-Unified-Console-v0.9.0-beta.2-win-x64.zip.sha256) · [Release notes](https://github.com/JP-Repository/AD-Unified-Console/releases/tag/v0.9.0-beta.2) · [Watch the 54-second tour](https://jp-repository.github.io/AD-Unified-Console/AD-Unified-Console-Walkthrough.mp4) · [Try the browser lab](https://jp-repository.github.io/AD-Unified-Console/)
 
 > Use the Windows ZIP above. GitHub’s **Code → Download ZIP** and **Source code** archives contain the the browser demo, documentation and verification workflow.
 
