@@ -2,15 +2,15 @@
 <h1 align="center">AD Unified Console</h1>
 <p align="center">Portable Edition · Windows x64 · v0.9.0-beta.2</p>
 <p align="center">
-<a href="https://github.com/JP-Repository/AD-Unified-Console-Releases/releases/download/v0.9.0-beta.2/AD-Unified-Console-v0.9.0-beta.2-win-x64.zip"><img alt="Download Portable Application" height="34" src="https://img.shields.io/badge/Download_Portable_Application-61.4_MiB-08795B?style=for-the-badge&amp;labelColor=09654F"></a>
-<a href="https://jp-repository.github.io/AD-Unified-Console-Demo/"><img alt="Launch Interactive Demo" height="34" src="https://img.shields.io/badge/Launch_Interactive_Demo-155AB6?style=for-the-badge"></a>
+<a href="https://github.com/JP-Repository/AD-Unified-Console/releases/download/v0.9.0-beta.2/AD-Unified-Console-v0.9.0-beta.2-win-x64.zip"><img alt="Download Portable Application" height="34" src="https://img.shields.io/badge/Download_Portable_Application-61.4_MiB-08795B?style=for-the-badge&amp;labelColor=09654F"></a>
+<a href="https://jp-repository.github.io/AD-Unified-Console/"><img alt="Launch Interactive Demo" height="34" src="https://img.shields.io/badge/Launch_Interactive_Demo-155AB6?style=for-the-badge"></a>
 </p>
 
 Investigate a user, follow nested group memberships and review the policies linked to an OU in one read-only Windows console. Microsoft Entra ID access is optional.
 
-**[Download the Windows ZIP](https://github.com/JP-Repository/AD-Unified-Console-Releases/releases/download/v0.9.0-beta.2/AD-Unified-Console-v0.9.0-beta.2-win-x64.zip)** · [SHA-256](https://github.com/JP-Repository/AD-Unified-Console-Releases/releases/download/v0.9.0-beta.2/AD-Unified-Console-v0.9.0-beta.2-win-x64.zip.sha256) · [Release notes](https://github.com/JP-Repository/AD-Unified-Console-Releases/releases/tag/v0.9.0-beta.2) · [Try the browser lab](https://jp-repository.github.io/AD-Unified-Console-Demo/)
+**[Download the Windows ZIP](https://github.com/JP-Repository/AD-Unified-Console/releases/download/v0.9.0-beta.2/AD-Unified-Console-v0.9.0-beta.2-win-x64.zip)** · [SHA-256](https://github.com/JP-Repository/AD-Unified-Console/releases/download/v0.9.0-beta.2/AD-Unified-Console-v0.9.0-beta.2-win-x64.zip.sha256) · [Release notes](https://github.com/JP-Repository/AD-Unified-Console/releases/tag/v0.9.0-beta.2) · [Try the browser lab](https://jp-repository.github.io/AD-Unified-Console/)
 
-> Use the Windows ZIP above. GitHub’s **Code → Download ZIP** and **Source code** archives contain the documentation and images only.
+> Use the Windows ZIP above. GitHub’s **Code → Download ZIP** and **Source code** archives contain the the browser demo, documentation and verification workflow.
 
 ![Directory search and object inspector in the synthetic browser demo](screenshots/directory.png)
 
@@ -40,7 +40,7 @@ The checksum checks file integrity. It does not authenticate the publisher.
 | [![Domain controllers by operating system and region](screenshots/infrastructure.png)](screenshots/infrastructure.png) | [![Empty groups and supporting membership evidence](screenshots/remediation.png)](screenshots/remediation.png) |
 | Compare sites and controllers, then inspect a selected server. | Review empty groups, including visible primary group memberships, before considering cleanup. |
 
-All screenshots show the synthetic browser demo. Try **Finance users**, **Empty groups** and **Reverse GPO lookup** there before connecting the Windows app to a directory.
+All screenshots show the synthetic browser demo. [Open the guided scenarios](https://jp-repository.github.io/AD-Unified-Console/) or [read the demo guide](DEMO.md). Try **Finance users**, **Empty groups** and **Reverse GPO lookup** there before connecting the Windows app to a directory.
 
 ## Understand the results
 
@@ -57,8 +57,8 @@ All screenshots show the synthetic browser demo. Try **Finance users**, **Empty 
 | Missing records | Check connectivity, identity, scope and access coverage. See `guides\VDI-CHECKS.txt`. |
 | Entra sign-in unavailable | Review `guides\Entra-Setup.txt` with your tenant administrator. |
 
-Read-only applies to directory operations. Local history, preferences, exports and screenshots may contain sensitive data. Read `guides\PRIVACY.md` before sharing anything. Older repository references inside this build may require sign-in. Use this public page for downloads and support.
+Read-only applies to directory operations. Local history, preferences, exports and screenshots may contain sensitive data. Read `guides\PRIVACY.md` before sharing anything. Use this public page for downloads and support.
 
-[Report a problem or suggest an improvement](https://github.com/JP-Repository/AD-Unified-Console-Releases/issues/new) with your Windows version, console version and synthetic reproduction steps. Issues are public. Omit real directory details, logs, credentials and security vulnerabilities.
+[Report a problem or suggest an improvement](https://github.com/JP-Repository/AD-Unified-Console/issues/new) with your Windows version, console version and synthetic reproduction steps. Issues are public. Omit real directory details, logs, credentials and security vulnerabilities.
 
 [MIT license](LICENSE) · Jonathan Preetham · Third-party notices and a software bill of materials are included in the archive.

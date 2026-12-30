@@ -14,7 +14,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          url='https://github.com/JP-Repository/AD-Unified-Console-Releases/releases/download/v0.9.0-beta.2/AD-Unified-Console-v0.9.0-beta.2-win-x64.zip'
+          url='https://github.com/JP-Repository/AD-Unified-Console/releases/download/v0.9.0-beta.2/AD-Unified-Console-v0.9.0-beta.2-win-x64.zip'
           file="${url##*/}"
           curl -q -fsSL --retry 2 --proto '=https' "$url" -o "$file"
           curl -q -fsSL --retry 2 --proto '=https' "$url.sha256" -o checksum
