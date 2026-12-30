@@ -1,2 +1,64 @@
-# AD-Unified-Console-Releases
-Portable Windows x64 downloads for AD Unified Console. Explore Active Directory, investigate group memberships and review Group Policy with read-only access. No RSAT required.
+<p align="center"><img src="logo.png" width="74" alt=""></p>
+<h1 align="center">AD Unified Console</h1>
+<p align="center">Portable Edition · Windows x64 · v0.9.0-beta.2</p>
+<p align="center">
+<a href="https://github.com/JP-Repository/AD-Unified-Console-Releases/releases/download/v0.9.0-beta.2/AD-Unified-Console-v0.9.0-beta.2-win-x64.zip"><img alt="Download Portable Application" height="34" src="https://img.shields.io/badge/Download_Portable_Application-61.4_MiB-08795B?style=for-the-badge&amp;labelColor=09654F"></a>
+<a href="https://jp-repository.github.io/AD-Unified-Console-Demo/"><img alt="Launch Interactive Demo" height="34" src="https://img.shields.io/badge/Launch_Interactive_Demo-155AB6?style=for-the-badge"></a>
+</p>
+
+Investigate a user, follow nested group memberships and review the policies linked to an OU in one read-only Windows console. Microsoft Entra ID access is optional.
+
+**[Download the Windows ZIP](https://github.com/JP-Repository/AD-Unified-Console-Releases/releases/download/v0.9.0-beta.2/AD-Unified-Console-v0.9.0-beta.2-win-x64.zip)** · [SHA-256](https://github.com/JP-Repository/AD-Unified-Console-Releases/releases/download/v0.9.0-beta.2/AD-Unified-Console-v0.9.0-beta.2-win-x64.zip.sha256) · [Release notes](https://github.com/JP-Repository/AD-Unified-Console-Releases/releases/tag/v0.9.0-beta.2) · [Try the browser lab](https://jp-repository.github.io/AD-Unified-Console-Demo/)
+
+> Use the Windows ZIP above. GitHub’s **Code → Download ZIP** and **Source code** archives contain the documentation and images only.
+
+![Directory search and object inspector in the synthetic browser demo](screenshots/directory.png)
+
+## Start in three steps
+
+1. On a Windows x64 desktop or VDI, download the portable ZIP. This beta is unsigned. Follow your organization's software approval process and verify the checksum below.
+2. Extract **all** files into a new approved folder. Keep the runtime and resources together. No installer, RSAT or separate .NET download is required.
+3. Open `Console\ADUnifiedReadOnly.exe` using an approved account with directory read access. A reachable domain controller is required for live AD results. Launch with `--manual` to defer discovery.
+
+<details>
+<summary>Verify the download with PowerShell</summary>
+
+Run in the download folder. Stop if the result is False.
+
+```powershell
+(Get-FileHash .\AD-Unified-Console-v0.9.0-beta.2-win-x64.zip -Algorithm SHA256).Hash -eq '63f974ea0e88bc14ce1d49d0fb377fe8ae36e31484adb5a98eb99c2cdf6b277a'
+```
+
+The checksum checks file integrity. It does not authenticate the publisher.
+
+</details>
+
+## Investigate a directory
+
+| Infrastructure | Assessment |
+| --- | --- |
+| [![Domain controllers by operating system and region](screenshots/infrastructure.png)](screenshots/infrastructure.png) | [![Empty groups and supporting membership evidence](screenshots/remediation.png)](screenshots/remediation.png) |
+| Compare sites and controllers, then inspect a selected server. | Review empty groups, including visible primary group memberships, before considering cleanup. |
+
+All screenshots show the synthetic browser demo. Try **Finance users**, **Empty groups** and **Reverse GPO lookup** there before connecting the Windows app to a directory.
+
+## Understand the results
+
+- Inventory totals count visible objects. A single object may match multiple checks. Compare counts on the same DC, scope, account and snapshot time.
+- The demo covers 66 assessment topics. Six require additional evidence in the desktop beta — group naming, empty GPOs, version mismatch, GPO permissions, OU deletion protection and OU delegation. See `guides\Coverage.txt` inside the ZIP.
+- Unknown results require follow-up. GPO links alone cannot establish which settings applied. Move OU previews the destination without writing changes.
+
+## Troubleshooting and privacy
+
+| Symptom | Next step |
+| --- | --- |
+| No application in the folder | Download the 61.4 MiB portable asset and extract it completely. |
+| Launch blocked or missing files | Check **Help & Support → Security & Diagnostics** if accessible. Ask IT to review application control events and the checksum. Keep protections enabled. |
+| Missing records | Check connectivity, identity, scope and access coverage. See `guides\VDI-CHECKS.txt`. |
+| Entra sign-in unavailable | Review `guides\Entra-Setup.txt` with your tenant administrator. |
+
+Read-only applies to directory operations. Local history, preferences, exports and screenshots may contain sensitive data. Read `guides\PRIVACY.md` before sharing anything. Older repository references inside this build may require sign-in. Use this public page for downloads and support.
+
+[Report a problem or suggest an improvement](https://github.com/JP-Repository/AD-Unified-Console-Releases/issues/new) with your Windows version, console version and synthetic reproduction steps. Issues are public. Omit real directory details, logs, credentials and security vulnerabilities.
+
+[MIT license](LICENSE) · Jonathan Preetham · Third-party notices and a software bill of materials are included in the archive.
