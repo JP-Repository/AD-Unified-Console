@@ -17,6 +17,12 @@ The Windows desktop application is built in C# using .NET 10 and WPF. Python sup
 
 ![Directory search and object inspector in the synthetic browser demo](screenshots/directory.png)
 
+## Microsoft Entra ID setup (optional)
+
+To connect to a live Entra tenant, register an approved desktop public-client application and configure Microsoft Graph delegated read permissions. **[Follow the illustrated Entra ID setup guide](ENTRA-SETUP.md)** for authentication, the permission matrix, consent and troubleshooting. No Entra registration is required for on-premises AD or the synthetic demo.
+
+[Release acceptance and version roadmap](RELEASE-ROADMAP.md) · The current release is an unsigned beta; see the validation gates before using it in production.
+
 ## Start in three steps
 
 1. On a Windows x64 desktop or VDI, download the portable ZIP. This beta is unsigned. Follow your organization's software approval process and verify the checksum below.
@@ -58,7 +64,7 @@ All screenshots show the synthetic browser demo. [Open the guided scenarios](htt
 | No application in the folder | Download the 61.4 MiB portable asset and extract it completely. |
 | Launch blocked or missing files | Check **Help & Support → Security & Diagnostics** if accessible. Ask IT to review application control events and the checksum. Keep protections enabled. |
 | Missing records | Check connectivity, identity, scope and access coverage. See `guides\VDI-CHECKS.txt`. |
-| Entra sign-in unavailable | Review `guides\Entra-Setup.txt` with your tenant administrator. |
+| Entra sign-in unavailable | Follow [Entra ID setup](ENTRA-SETUP.md) and review the bundled `guides\Entra-Setup.txt` with your tenant administrator. |
 
 Read-only applies to directory operations. Local history, preferences, exports and screenshots may contain sensitive data. Read `guides\PRIVACY.md` before sharing anything. Use this public page for downloads and support.
 
