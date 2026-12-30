@@ -1,0 +1,4 @@
+# These HTML pages are the public product documentation and interactive demo.
+# The C# WPF application and Python build tools are in the private source repository.
+/index.html linguist-documentation
+/console.html linguist-documentation
