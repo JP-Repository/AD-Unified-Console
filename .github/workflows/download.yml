@@ -1,0 +1,27 @@
+name: Verify public portable download
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/download.yml']
+  workflow_dispatch:
+permissions: {}
+jobs:
+  anonymous-download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Download without credentials and check release integrity
+        shell: bash
+        run: |
+          set -euo pipefail
+          url='https://github.com/JP-Repository/AD-Unified-Console-Releases/releases/download/v0.9.0-beta.2/AD-Unified-Console-v0.9.0-beta.2-win-x64.zip'
+          file="${url##*/}"
+          curl -q -fsSL --retry 2 --proto '=https' "$url" -o "$file"
+          curl -q -fsSL --retry 2 --proto '=https' "$url.sha256" -o checksum
+          echo "63f974ea0e88bc14ce1d49d0fb377fe8ae36e31484adb5a98eb99c2cdf6b277a  $file" > expected
+          cmp expected checksum
+          sha256sum --check expected
+          unzip -tq "$file"
+          unzip -Z1 "$file" > listing
+          grep -Fx 'Console/ADUnifiedReadOnly.exe' listing
+          if grep -Ei '(\.msi$|setup.*\.exe$|\.cs$|\.pdb$)' listing; then exit 1; fi
