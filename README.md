@@ -1,9 +1,9 @@
 <p align="center"><img src="logo.png" width="74" alt=""></p>
 <h1 align="center">AD Unified Console</h1>
-<p align="center">Portable Edition · Windows x64 · v0.9.0-beta.2</p>
+<p align="center">Windows x64 · Prerelease · v0.9.0-beta.5-local.5</p>
 <p align="center"><strong>C# · .NET 10 · WPF</strong> &nbsp;|&nbsp; Python build and test tooling</p>
 <p align="center">
-<a href="https://github.com/JP-Repository/AD-Unified-Console/releases/download/v0.9.0-beta.2/AD-Unified-Console-v0.9.0-beta.2-win-x64.zip"><img alt="Download Portable Application" height="34" src="https://img.shields.io/badge/Download_Portable_Application-61.4_MiB-08795B?style=for-the-badge&amp;labelColor=09654F"></a>
+<a href="https://github.com/JP-Repository/AD-Unified-Console/releases/download/v0.9.0-beta.5-local.5/AD-Unified-Console-v0.9.0-beta.5-local.5-win-x64.zip"><img alt="Download Portable Application" height="34" src="https://img.shields.io/badge/Download_Portable_Application-61.4_MiB-08795B?style=for-the-badge&amp;labelColor=09654F"></a>
 <a href="https://jp-repository.github.io/AD-Unified-Console/"><img alt="Launch Interactive Demo" height="34" src="https://img.shields.io/badge/Launch_Interactive_Demo-155AB6?style=for-the-badge"></a>
 </p>
 
@@ -11,15 +11,15 @@ Investigate a user, follow nested group memberships and review the policies link
 
 The Windows desktop application is built in C# using .NET 10 and WPF. Python supports the build, packaging and demo testing workflow. This public repository distributes the compiled application and hosts a separate HTML/JavaScript demonstration with synthetic data; the desktop application source remains private.
 
-**[Download the Windows ZIP](https://github.com/JP-Repository/AD-Unified-Console/releases/download/v0.9.0-beta.2/AD-Unified-Console-v0.9.0-beta.2-win-x64.zip)** · [SHA-256](https://github.com/JP-Repository/AD-Unified-Console/releases/download/v0.9.0-beta.2/AD-Unified-Console-v0.9.0-beta.2-win-x64.zip.sha256) · [Release notes](https://github.com/JP-Repository/AD-Unified-Console/releases/tag/v0.9.0-beta.2) · [Watch the 54-second tour](https://jp-repository.github.io/AD-Unified-Console/AD-Unified-Console-Walkthrough.mp4) · [Try the browser lab](https://jp-repository.github.io/AD-Unified-Console/)
+**[Download Setup EXE](https://github.com/JP-Repository/AD-Unified-Console/releases/download/v0.9.0-beta.5-local.5/AD-Unified-Console-v0.9.0-beta.5-local.5-Setup-x64.exe)** · [EXE SHA-256](https://github.com/JP-Repository/AD-Unified-Console/releases/download/v0.9.0-beta.5-local.5/AD-Unified-Console-v0.9.0-beta.5-local.5-Setup-x64.exe.sha256) · **[Download the Windows ZIP](https://github.com/JP-Repository/AD-Unified-Console/releases/download/v0.9.0-beta.5-local.5/AD-Unified-Console-v0.9.0-beta.5-local.5-win-x64.zip)** · [SHA-256](https://github.com/JP-Repository/AD-Unified-Console/releases/download/v0.9.0-beta.5-local.5/AD-Unified-Console-v0.9.0-beta.5-local.5-win-x64.zip.sha256) · [Release notes](https://github.com/JP-Repository/AD-Unified-Console/releases/tag/v0.9.0-beta.5-local.5) · [Watch the 54-second tour](https://jp-repository.github.io/AD-Unified-Console/AD-Unified-Console-Walkthrough.mp4) · [Try the browser lab](https://jp-repository.github.io/AD-Unified-Console/)
 
-> Use the Windows ZIP above. GitHub’s **Code → Download ZIP** and **Source code** archives contain the browser demo, documentation and verification workflow.
+> Use Setup or the portable ZIP above. GitHub’s **Code → Download ZIP** and **Source code** archives contain the browser demo, documentation and verification workflow.
 
 ![Directory search and object inspector in the synthetic browser demo](screenshots/directory.png)
 
 ## Windows build status
 
-The download above is **Beta 2**. **Beta 5 local.5** is in private Windows and VDI testing. It updates both layouts, property tabs, the OU browser and installer upgrade handling. Live VDI validation is pending.
+**Beta 5 local.5 is an unsigned prerelease for evaluation.** It updates both layouts, property tabs, the OU browser and installer upgrade handling. Live VDI and high-DPI validation are pending. [Beta 2 remains available](https://github.com/JP-Repository/AD-Unified-Console/releases/tag/v0.9.0-beta.2).
 
 [See the interface changes, Windows test results and VDI checklist](RELEASE-ROADMAP.md#beta-5-local5-validation)
 
@@ -29,7 +29,11 @@ To connect to a live Entra tenant, register an approved desktop public-client ap
 
 [Release acceptance and version roadmap](RELEASE-ROADMAP.md) · The current release is an unsigned beta; see the validation gates before using it in production.
 
-## Start in three steps
+## Choose how to run the console
+
+**Setup EXE (all users)** installs MSI version 0.9.9 in Program Files. Use an approved administrator account for installation. Close the console and run the downloaded EXE with `/detect` to review previous registrations. Resolve incompatible per-user installations with their owner before upgrading. Remove this version through Installed apps or run the same installer with `/uninstall`. See `guides\VDI-UPGRADE.txt` for details.
+
+**Portable ZIP (no installation)**
 
 1. On a Windows x64 desktop or VDI, download the portable ZIP. This beta is unsigned. Follow your organization's software approval process and verify the checksum below.
 2. Extract **all** files into a new approved folder. Keep the runtime and resources together. No installer, RSAT or separate .NET download is required.
@@ -38,10 +42,11 @@ To connect to a live Entra tenant, register an approved desktop public-client ap
 <details>
 <summary>Verify the download with PowerShell</summary>
 
-Run in the download folder. Stop if the result is False.
+Run the line for the file you downloaded. Stop if the result is False.
 
 ```powershell
-(Get-FileHash .\AD-Unified-Console-v0.9.0-beta.2-win-x64.zip -Algorithm SHA256).Hash -eq '63f974ea0e88bc14ce1d49d0fb377fe8ae36e31484adb5a98eb99c2cdf6b277a'
+(Get-FileHash .\AD-Unified-Console-v0.9.0-beta.5-local.5-Setup-x64.exe -Algorithm SHA256).Hash -eq '97e067d5691ef1b635a5b56fbeb6d64e5ca08f62fd8a3d2d00664a4f2e752460'
+(Get-FileHash .\AD-Unified-Console-v0.9.0-beta.5-local.5-win-x64.zip -Algorithm SHA256).Hash -eq '3fe8fe33a089e0c75863c628ba017a24e6a25660680b54bbd32f7a2cd5bdea88'
 ```
 
 The checksum checks file integrity. It does not authenticate the publisher.
