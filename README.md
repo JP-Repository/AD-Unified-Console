@@ -17,6 +17,12 @@ The Windows desktop application is built in C# using .NET 10 and WPF. Python sup
 
 ![Directory search and object inspector in the synthetic browser demo](screenshots/directory.png)
 
+## Windows build status
+
+The download above is **Beta 2**. **Beta 5 local.5** is in private Windows and VDI testing. It updates both layouts, property tabs, the OU browser and installer upgrade handling. Live VDI validation is pending.
+
+[See the interface changes, Windows test results and VDI checklist](RELEASE-ROADMAP.md#beta-5-local5-validation)
+
 ## Microsoft Entra ID setup (optional)
 
 To connect to a live Entra tenant, register an approved desktop public-client application and configure Microsoft Graph delegated read permissions. **[Follow the illustrated Entra ID setup guide](ENTRA-SETUP.md)** for authentication, the permission matrix, consent and troubleshooting. No Entra registration is required for on-premises AD or the synthetic demo.
