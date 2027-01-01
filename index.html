@@ -24,8 +24,8 @@ start.onclick=()=>{
  try{
  w.document.querySelectorAll('dialog[open]').forEach(d=>d.close())
  w.closeMenu()
- if(i===6)w.gWorkspace(true,1)
- else if(i===10){w.gWorkspace(false,0);w.auditChecksH()}
+ if(i===6){w.scenario(0);w.gWorkspace(true,1)}
+ else if(i===10){w.scenario(0);w.gWorkspace(false,0);w.auditChecksH()}
  else if(i>=11){w.scenario(i===16?5:0);[()=>w.gWorkspace(false,0),()=>w.properties(),()=>w.columns(),()=>w.historyView(),()=>w.advanced(),()=>w.licenses()][i-11]()}
  else w.scenario(i)
  }catch(e){alert('Open the lab through a local web server for guided scenarios. The full window demo also works offline.')}
