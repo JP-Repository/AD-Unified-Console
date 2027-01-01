@@ -1,4 +1,4 @@
-name: Verify public portable download
+name: Verify public Windows downloads
 on:
   push:
     branches: [main]
@@ -14,13 +14,20 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          url='https://github.com/JP-Repository/AD-Unified-Console/releases/download/v0.9.0-beta.2/AD-Unified-Console-v0.9.0-beta.2-win-x64.zip'
+          url='https://github.com/JP-Repository/AD-Unified-Console/releases/download/v0.9.0-beta.5-local.5/AD-Unified-Console-v0.9.0-beta.5-local.5-win-x64.zip'
           file="${url##*/}"
           curl -q -fsSL --retry 2 --proto '=https' "$url" -o "$file"
           curl -q -fsSL --retry 2 --proto '=https' "$url.sha256" -o checksum
-          echo "63f974ea0e88bc14ce1d49d0fb377fe8ae36e31484adb5a98eb99c2cdf6b277a  $file" > expected
+          echo "3fe8fe33a089e0c75863c628ba017a24e6a25660680b54bbd32f7a2cd5bdea88  $file" > expected
           cmp expected checksum
           sha256sum --check expected
+          setup='AD-Unified-Console-v0.9.0-beta.5-local.5-Setup-x64.exe'
+          base="${url%/*}"
+          curl -q -fsSL --retry 3 --proto '=https' "$base/$setup" -o "$setup"
+          curl -q -fsSL --retry 3 --proto '=https' "$base/$setup.sha256" -o setup-checksum
+          echo "97e067d5691ef1b635a5b56fbeb6d64e5ca08f62fd8a3d2d00664a4f2e752460  $setup" > setup-expected
+          cmp setup-expected setup-checksum
+          sha256sum --check setup-expected
           unzip -tq "$file"
           unzip -Z1 "$file" > listing
           grep -Fx 'Console/ADUnifiedReadOnly.exe' listing
