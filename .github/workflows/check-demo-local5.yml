@@ -1,0 +1,69 @@
+name: Browser checks for Beta 5 demo
+on:
+  push:
+    branches: [demo/beta5-local5]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/pw
+          source /tmp/pw/bin/activate
+          pip -q install playwright
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/httpdemo.log 2>&1 &
+          python - <<'PYTHON'
+          from playwright.sync_api import sync_playwright
+          import os,time
+          os.makedirs('captures',exist_ok=True)
+          url='http://127.0.0.1:8765/'
+          errors=[]
+          with sync_playwright() as pw:
+           b=pw.chromium.launch(channel='chrome')
+           p=b.new_page()
+           p.on('pageerror',lambda e:errors.append(e.stack))
+           p.on('dialog',lambda d:(errors.append(d.message),d.dismiss()))
+           p.goto(url)
+           f=p.frames[-1]
+           ev=f.evaluate
+           assert 'local.5' in f.title()
+           def test(expr,shot=None):
+            try:
+             ev('()=>{'+expr+';}')
+             if shot:p.screenshot(path='captures/'+prefix+shot+'.jpg',quality=83)
+            except Exception as e:
+             errors.append(str(e)[:500]);print(expr,str(e)[:400],flush=True)
+           for mode in [0,1]:
+            for width,height in [(1480,940),(1120,700)]:
+             p.set_viewport_size(dict(width=width,height=height))
+             prefix=str(width)+'AB'[mode]
+             test('dlg.close();scenario(0);if(+navy!=='+str(mode)+')theme()','directory')
+             for i,cmd in enumerate(['properties()','columns()','advanced()','historyView()','scenario(5)','scenario(0);layoutH=2;gWorkspace(true,1)','gWorkspace(false,0)','gWorkspace(false,3,25)']):
+              test('dlg.close();'+cmd,['props','columns','search','history','entra','infra','review','check'][i])
+            for c in [0,5]:
+             for k in [1,2,3]:
+              test(f'dlg.close();scenario({c});categoryView({k});for(let j=0;j<{4 if c else 5};j++)tab(j);properties();for(let a of [...document.querySelectorAll(".dialogTabs5 button")])properties(a.textContent)')
+             for action in ['advanced()','historyView()','help()','aboutH()','columns()','nested()']+(['connect()','licenses()'] if c else ['dated(false)','moveH()']):
+              test(f'dlg.close();scenario({c});'+action)
+            test('dlg.close();scenario(0)')
+            for j in range(3):
+             for k in range(11): test(f'layoutH={j};gWorkspace(true,{k})')
+            for k in range(5): test(f'gWorkspace(false,{k});showReviewTab(1);gWorkspace(false,{k},-1)')
+            for k in range(66):test(f'gWorkspace(false,+gRules[{k}][0],{k});showReviewTab(1)')
+            for j in range(17):
+             p.select_option('#tour',index=j)
+             p.click('#start')
+             if j==10: test("if(!dlg.innerText.includes('66 / 66'))throw Error(dlg.innerText.slice(0,120))")
+            print('Layout',mode,'errors',len(errors),errors[:2],flush=True)
+           assert not errors,errors[:4]
+          PYTHON
+      - if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: demo-captures
+          path: captures/
