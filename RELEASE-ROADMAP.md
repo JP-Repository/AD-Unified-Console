@@ -1,10 +1,10 @@
 # Release acceptance and version roadmap
 
-The public portable download is [v0.9.0-beta.2](https://github.com/JP-Repository/AD-Unified-Console/releases/tag/v0.9.0-beta.2). It is unsigned. The checklist below tracks readiness for the next release.
+[Beta 5 local.5](https://github.com/JP-Repository/AD-Unified-Console/releases/tag/v0.9.0-beta.5-local.5) is available as an unsigned Windows x64 prerelease for evaluation. Live VDI testing is pending. The checklist tracks readiness for a stable release.
 
 ## Beta 5 local.5 validation
 
-The Windows x64 build `v0.9.0-beta.5-local.5` (Windows Installer version `0.9.9`) is an unsigned, private test build. Its installer, ZIP and native screenshot gallery are available only to testers. The public download and browser demo remain separate from this build.
+The Setup EXE installs Windows Installer version `0.9.9`. The portable ZIP needs no installation. The native WPF review gallery remains private. Public screenshots illustrate the separate browser demo.
 
 ### Changes under review
 
@@ -48,7 +48,7 @@ Use an approved disposable Windows x64 environment. Record the file hash, Window
 
 ## Promotion plan
 
-1. Keep the existing v0.9.0-beta.2 assets and digests unchanged.
+1. Preserve the Beta 2 and Beta 5 local.5 assets and digests for rollback.
 2. Build a candidate from the synchronized, reviewed source; record source commit and new artifact digests.
 3. Resolve outstanding blockers and promote to v1.0.0-rc.1 only after feature freeze and candidate validation. Do not relabel old binaries.
 4. Test the exact candidate binaries across the acceptance matrix. If changes are necessary, publish a new candidate and rerun affected checks.
