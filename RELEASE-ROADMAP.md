@@ -1,6 +1,36 @@
 # Release acceptance and version roadmap
 
-Current published release: v0.9.0-beta.2 (unsigned prerelease). Automated build and installer checks are not proof of live enterprise readiness. A successful installer test was reported by the maintainer; record the exact artifact, hash, Windows version and test date before treating it as formal evidence.
+The public portable download is [v0.9.0-beta.2](https://github.com/JP-Repository/AD-Unified-Console/releases/tag/v0.9.0-beta.2). It is unsigned. The checklist below tracks readiness for the next release.
+
+## Beta 5 local.5 validation
+
+The Windows x64 build `v0.9.0-beta.5-local.5` (Windows Installer version `0.9.9`) is an unsigned, private test build. Its installer, ZIP and native screenshot gallery are available only to testers. The public download and browser demo remain separate from this build.
+
+### Changes under review
+
+- Layout B keeps the Active Directory heading legible. The compact navigation pane scrolls to expose the OU tree and session controls.
+- Property tabs have clearer selection and keyboard focus indicators. Members and Attribute Editor use separate Property and Value columns.
+- Choose Columns shows available and selected counts. Move OU explains empty results and shows a read-only destination preview.
+- Dialog headers follow the selected layout. Shared controls include checkboxes, drop-down items, tooltips and scrollbars.
+
+### Windows test results
+
+| Check | Result | Still to verify |
+| --- | --- | --- |
+| Automated application checks | 427 passed | Live AD and Entra responses and access restrictions |
+| Clean installation and removal | MSI and EXE tests passed with 422 files verified, including shortcut and log checks | Managed VDI installation, repair and removal |
+| Upgrade and removal | Test packages representing Beta 0.9.3 and VDI Preview 0.9.6 were detected together and replaced by one 0.9.9 registration. Removal passed. | Actual previous installations, user context and enterprise policies |
+| WPF rendering | 348 synthetic-data captures across Layouts A and B, including 83 desktop and 83 compact pairs plus eight wide pairs | Interactive behavior, keyboard navigation, high DPI and long directory values |
+
+### VDI validation checklist
+
+Use an approved disposable Windows x64 environment. Record the file hash, Windows version, screen resolution, scaling, account type and outcome in the private test record.
+
+- [ ] Extract the portable ZIP into a fresh folder and run `Console\ADUnifiedReadOnly.exe --manual` as a standard user.
+- [ ] For an approved machine installation, close the console and run the local.5 Setup EXE with `/detect`. Confirm the expected registrations before accepting an upgrade. Resolve per-user entries in the owning profile. Stop if software policy blocks the operation.
+- [ ] Confirm one 0.9.9 registration, both shortcuts and the expected in-app version. Test removal through Installed apps or the same Setup EXE with `/uninstall`. Check for leftover registrations and shortcuts.
+- [ ] Check both layouts at 100%, 125% and 150% scaling. Inspect the OU tree, all visible property tabs, the attribute filter, membership grids, Entra views, Infrastructure and Remediation. Test keyboard focus, menus, errors and cancellation.
+- [ ] Keep installer logs and live directory records private. Use only synthetic examples in public issues.
 
 ## Acceptance gates (record evidence, not just pass/fail)
 
