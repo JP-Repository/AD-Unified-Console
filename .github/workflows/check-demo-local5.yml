@@ -55,6 +55,25 @@ jobs:
              for k in range(11): test(f'layoutH={j};gWorkspace(true,{k})')
             for k in range(5): test(f'gWorkspace(false,{k});showReviewTab(1);gWorkspace(false,{k},-1)')
             for k in range(66):test(f'gWorkspace(false,+gRules[{k}][0],{k});showReviewTab(1)')
+            for j,action in enumerate([
+             'scopeDialog()', 'diagnostics()', 'dated(true)', 'quick()', 'tour()', 'connect(true)', 'sessionInfo()', 'properties("Effective Permissions")',
+             'gGate(false,true)', 'gGate(true,true)', 'gWorkspace(true,1);forest5()', 'gWorkspace(true,3);compareGpo5();compareDraw5()',
+             'gWorkspace(true,1);pickColumns5();saveColumns5($("attrPick1"))',
+             'gWorkspace(false,0);pickColumns5();saveColumns5($("attrPick1"))',
+             'gWorkspace(false,0);openReviewOU5();if(!savedWork5)throw Error("OU");resumeWork5();if(!$("gridH"))throw Error("Back")',
+             'gWorkspace(false,1,11);nextSteps5()',
+             'gWorkspace(false,0);workHelp5()', 'gWorkspace(false,0);exportH()',
+             'gWorkspace(true,1);workspaceTheme5();workspaceTheme5()',
+             'gWorkspace(true,1);gGate(true,true);resumeWork5()',
+             'columns();markColumns([]);if(!$("col0").checked||!$("col0").disabled)throw Error("Name column");markColumns(baseCols());applyCols()',
+             'properties("Attribute Editor");propertyFilter("name")',
+             'historyView();if($("logList").innerText.includes("LAB"))throw Error("Unmasked history")',
+             'scenario(5);advanced()', 'scenario(5);properties()', 'scenario(5);licenses()', 'scenario(5);connect()',
+             'gWorkspace(false,4);showReviewTab(0)', 'gWorkspace(false,3);showReviewTab(0)',
+             'gWorkspace(true,1);layoutH=1;gWorkspace(true,1)', 'gWorkspace(true,2);layoutH=0;gWorkspace(true,2)',
+            ]):
+             test('document.querySelectorAll("dialog[open]").forEach(d=>d.close());scenario(0);'+action,'extra'+str(j))
+            test('document.querySelectorAll("dialog[open]").forEach(d=>d.close());scenario(0);layoutH=2')
             for j in range(17):
              p.select_option('#tour',index=j)
              p.click('#start')
