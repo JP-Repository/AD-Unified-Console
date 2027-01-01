@@ -21,7 +21,22 @@ jobs:
           from playwright.sync_api import sync_playwright
           import os,time
           os.makedirs('captures',exist_ok=True)
-          url='http://127.0.0.1:8765/'
+          import urllib.request,hashlib,pathlib
+          url='https://jp-repository.github.io/AD-Unified-Console/'
+          for n in range(18):
+           try:
+            for path in ['index.html','console.html']:
+             with urllib.request.urlopen(url+path+'?v='+str(time.time_ns()),timeout=12) as resp:
+              actual=resp.read()
+             expected=pathlib.Path(path).read_bytes()
+             assert actual==expected,(path,len(actual),len(expected),actual[:115])
+            break
+           except Exception as e:
+            print('waiting for Pages',str(e),flush=True)
+            if n==17:raise
+            time.sleep(10)
+          print('verified live index.html and console.html',flush=True)
+          url+='?v=beta5-local5'
           errors=[]
           with sync_playwright() as pw:
            b=pw.chromium.launch(channel='chrome')
@@ -77,6 +92,7 @@ jobs:
             for j in range(17):
              p.select_option('#tour',index=j)
              p.click('#start')
+             if j==4: test("if(!dlg.innerText.includes('Hybrid identity comparison'))throw Error('Hybrid mismatch')")
              if j==10: test("if(!dlg.innerText.includes('66 / 66'))throw Error(dlg.innerText.slice(0,120))")
             print('Layout',mode,'errors',len(errors),errors[:2],flush=True)
            assert not errors,errors[:4]
